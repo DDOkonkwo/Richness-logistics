@@ -34,7 +34,6 @@ if (menuToggle && primaryNav) {
     }
   });
 }
-
 if (trackingForm && trackingResult) {
   trackingForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -156,21 +155,3 @@ if (salesForm) {
     window.location.href = `mailto:richnesslogisticservices@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   });
 }
-
-document.querySelectorAll(".copy-address").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const card = button.closest(".warehouse-card");
-    const address = card.querySelector(".warehouse-address").innerText.trim();
-    const feedback = card.querySelector(".copy-feedback");
-
-    try {
-      if (!navigator.clipboard) {
-        throw new Error("Clipboard access is unavailable.");
-      }
-      await navigator.clipboard.writeText(address);
-      feedback.textContent = "Address copied";
-    } catch (error) {
-      feedback.textContent = "Could not copy. Select the address and copy it manually.";
-    }
-  });
-});
